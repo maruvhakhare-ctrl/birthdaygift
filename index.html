@@ -4,7 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Happy Birthday, Thendo Bale ♥</title>
-  <link rel="stylesheet" href="styles.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&family=Playfair+Display:ital,wght@0,500;0,700;1,500;1,700&display=swap" rel="stylesheet" />
@@ -65,16 +64,10 @@
       box-shadow: var(--shadow);
     }
 
-    .music-player button {
-      width: 44px;
-      height: 44px;
-      flex: 0 0 44px;
-      border: none;
-      border-radius: 50%;
-      background: var(--red-rich);
-      color: #fff;
-      font-size: 1.25rem;
-      cursor: pointer;
+    .music-player audio {
+      display: block;
+      width: min(250px, calc(100vw - 5rem));
+      height: 40px;
     }
 
     .music-player span {
@@ -498,11 +491,10 @@
 <body>
   <div class="floating-hearts" id="floatingHearts" aria-hidden="true"></div>
   <div class="music-player">
-    <button id="musicToggle" type="button" aria-label="Play Tshisikwa">▶</button>
-    <span>Tshisikwa</span>
-    <audio id="birthdaySong" loop preload="metadata">
-      <source src="song.mp3" type="audio/mpeg" />
+    <audio id="birthdaySong" controls loop preload="metadata" aria-label="Tshisikwa">
+      <source src="./song.mp3" type="audio/mpeg" />
     </audio>
+    <span id="musicStatus" role="status" aria-live="polite">Tshisikwa</span>
   </div>
 
   <header>
@@ -637,28 +629,15 @@
 
   <script>
     const birthdaySong = document.getElementById('birthdaySong');
-    const musicToggle = document.getElementById('musicToggle');
-
-    musicToggle.addEventListener('click', async () => {
-      if (birthdaySong.paused) {
-        try {
-          await birthdaySong.play();
-          musicToggle.textContent = '❚❚';
-          musicToggle.setAttribute('aria-label', 'Pause Tshisikwa');
-        } catch (error) {
-          musicToggle.textContent = '▶';
-          musicToggle.setAttribute('aria-label', 'Play Tshisikwa');
-        }
-      } else {
-        birthdaySong.pause();
-        musicToggle.textContent = '▶';
-        musicToggle.setAttribute('aria-label', 'Play Tshisikwa');
-      }
+    const musicStatus = document.getElementById('musicStatus');
+    birthdaySong.addEventListener('playing', () => {
+      musicStatus.textContent = 'Now playing Tshisikwa';
     });
-
-    birthdaySong.addEventListener('ended', () => {
-      musicToggle.textContent = '▶';
-      musicToggle.setAttribute('aria-label', 'Play Tshisikwa');
+    birthdaySong.addEventListener('pause', () => {
+      musicStatus.textContent = 'Tshisikwa paused';
+    });
+    birthdaySong.addEventListener('error', () => {
+      musicStatus.textContent = 'Upload song.mp3 beside index.html';
     });
 
     const heartsContainer = document.getElementById('floatingHearts');
