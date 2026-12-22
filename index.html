@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday, Thendo Bale ♥</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&family=Playfair+Display:ital,wght@0,500;0,700;1,500;1,700&display=swap" rel="stylesheet" />
+  <style>
+    
+ :root {
+      --pink-bg: #fff0f5;
+      --pink-soft: #ffd6e5;
+      --pink-mid: #ff8fb1;
+      --red-deep: #9e0b28;
+      --red-rich: #c9184a;
+      --cream: #fffaf9;
+      --text-dark: #4a0819;
+      --shadow: 0 18px 40px rgba(158, 11, 40, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-style: italic;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+      background: linear-gradient(160deg, #ffe5ee 0%, #fff4f8 45%, #ffdbe8 100%);
+      color: var(--text-dark);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .floating-hearts {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .music-player {
+      position: fixed;
+      right: 1rem;
+      bottom: 1rem;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      max-width: calc(100vw - 2rem);
+      padding: 0.55rem 0.75rem;
+      border: 2px solid #ffc2d6;
+      border-radius: 999px;
+      background: rgba(255, 250, 249, 0.96);
+      box-shadow: var(--shadow);
+    }
+
+    .music-player button {
+      width: 44px;
+      height: 44px;
+      flex: 0 0 44px;
+      border: none;
+      border-radius: 50%;
+      background: var(--red-rich);
+      color: #fff;
+      font-size: 1.25rem;
+      cursor: pointer;
+    }
+
+    .music-player span {
+      color: var(--red-deep);
+      font-size: 1rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    @media (max-width: 520px) {
+      .music-player span {
+        display: none;
+      }
+    }
+
+    .heart-particle {
+      position: absolute;
+      bottom: -40px;
+      color: rgba(201, 24, 74, 0.25);
+      animation: floatUp linear infinite;
+      user-select: none;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) translateX(0) rotate(0deg) scale(0.8);
+        opacity: 0;
+      }
+      15% { opacity: 0.8; }
+      85% { opacity: 0.7; }
+      100% {
+        transform: translateY(-110vh) translateX(35px) rotate(25deg) scale(1.2);
+        opacity: 0;
+      }
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      backdrop-filter: blur(12px);
+      background: rgba(255, 240, 245, 0.84);
+      border-bottom: 1px solid rgba(201, 24, 74, 0.18);
+      padding: 0.85rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .brand {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--red-deep);
+      letter-spacing: 0.03em;
+    }
+
+    nav {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--red-rich);
+      font-weight: 600;
+      font-size: 1.05rem;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      transition: all 0.25s ease;
+    }
+
+    nav a:hover {
+      background: var(--red-rich);
+      color: #fff;
+    }
+
+    main {
+      position: relative;
+      z-index: 1;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 4.5rem;
+    }
+
+    .hero {
+      text-align: center;
+      background: linear-gradient(135deg, rgba(201, 24, 74, 0.94), rgba(158, 11, 40, 0.96));
+      color: #fff5f8;
+      border-radius: 28px;
+      padding: 3.5rem 2rem;
+      box-shadow: var(--shadow);
+      border: 2px solid rgba(255, 214, 229, 0.55);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "♥ ♥ ♥";
+      position: absolute;
+      top: 14px;
+      right: 22px;
+      font-size: 1.25rem;
+      opacity: 0.5;
+      letter-spacing: 0.35rem;
+    }
+
+    .hero .tag {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 225, 236, 0.45);
+      padding: 0.35rem 1.1rem;
+      border-radius: 999px;
+      font-size: 1.05rem;
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.4rem, 6vw, 4.3rem);
+      line-height: 1.08;
+      font-weight: 700;
+      margin-bottom: 0.85rem;
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.2);
+    }
+
+    .hero p.subtitle {
+      font-size: clamp(1.2rem, 2.5vw, 1.55rem);
+      max-width: 700px;
+      margin: 0 auto 1.75rem;
+      color: #ffe3ec;
+    }
+
+    .countdown-box {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(72px, 1fr));
+      gap: 0.75rem;
+      max-width: 520px;
+      margin: 0 auto 2rem;
+    }
+
+    .time-card {
+      background: rgba(255, 240, 245, 0.16);
+      border: 1px solid rgba(255, 214, 229, 0.45);
+      border-radius: 18px;
+      padding: 0.85rem 0.5rem;
+      backdrop-filter: blur(6px);
+    }
+
+    .time-card .num {
+      display: block;
+      font-size: 2rem;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .time-card .label {
+      font-size: 0.95rem;
+      color: #ffd6e5;
+    }
+
+    .btn-row {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+    }
+
+    button.btn {
+      font-family: inherit;
+      font-size: 1.15rem;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      border-radius: 999px;
+      padding: 0.85rem 1.75rem;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .btn-primary {
+      background: #fff0f5;
+      color: var(--red-deep);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px) scale(1.02);
+      background: #ffffff;
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: #fff;
+      border: 2px solid rgba(255, 224, 235, 0.8);
+    }
+
+    .btn-outline:hover {
+      background: rgba(255, 255, 255, 0.15);
+      transform: translateY(-2px);
+    }
+
+    section {
+      margin-top: 3.5rem;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 1.75rem;
+    }
+
+    .section-header h2 {
+      font-size: clamp(2rem, 4vw, 2.85rem);
+      color: var(--red-deep);
+      font-weight: 700;
+    }
+
+    .section-header p {
+      font-size: 1.2rem;
+      color: var(--red-rich);
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1.35rem;
+    }
+
+    .photo-card {
+      background: var(--cream);
+      border-radius: 22px;
+      padding: 0.75rem;
+      box-shadow: var(--shadow);
+      border: 2px solid #ffc2d6;
+      cursor: pointer;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      overflow: hidden;
+    }
+
+    .photo-card:hover {
+      transform: translateY(-6px) rotate(-0.6deg);
+      box-shadow: 0 24px 45px rgba(158, 11, 40, 0.22);
+    }
+
+    .photo-card img {
+      width: 100%;
+      height: 310px;
+      object-fit: cover;
+      border-radius: 16px;
+      display: block;
+    }
+
+    .photo-caption {
+      text-align: center;
+      padding: 0.7rem 0.35rem 0.25rem;
+      font-size: 1.12rem;
+      color: var(--red-deep);
+      font-weight: 600;
+    }
+
+    .verses-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .verse-card {
+      background: linear-gradient(165deg, #fff8fa, #ffe6ef);
+      border: 2px solid #f497b6;
+      border-left: 6px solid var(--red-rich);
+      border-radius: 20px;
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+      transition: transform 0.25s ease;
+      cursor: pointer;
+    }
+
+    .verse-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .verse-card .ref {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--red-deep);
+      margin-bottom: 0.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .verse-card .text {
+      font-size: 1.22rem;
+      line-height: 1.55;
+      color: var(--text-dark);
+    }
+
+    .verse-card .blessing-note {
+      margin-top: 0.75rem;
+      font-size: 1.02rem;
+      color: var(--red-rich);
+      border-top: 1px dashed rgba(201, 24, 74, 0.3);
+      padding-top: 0.55rem;
+      display: none;
+    }
+
+    .verse-card.active .blessing-note {
+      display: block;
+    }
+
+    .interactive-panel {
+      background: var(--cream);
+      border: 2px solid #ff9ebb;
+      border-radius: 26px;
+      padding: 2rem;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+
+    .wish-output {
+      margin: 1.25rem auto;
+      max-width: 680px;
+      min-height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #fff0f6;
+      border-radius: 18px;
+      padding: 1.15rem 1.4rem;
+      font-size: 1.35rem;
+      color: var(--red-deep);
+      border: 1px solid #f7b2c8;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(74, 8, 25, 0.72);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 60;
+      padding: 1rem;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #fff5f8;
+      border: 3px solid var(--red-rich);
+      border-radius: 24px;
+      max-width: 640px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 2rem;
+      position: relative;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.35);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      background: var(--red-rich);
+      color: #fff;
+      border: none;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      font-size: 1.3rem;
+      cursor: pointer;
+    }
+
+    .modal-box img {
+      width: 100%;
+      max-height: 420px;
+      object-fit: contain;
+      border-radius: 16px;
+      margin-bottom: 1rem;
+      background: #ffe3ec;
+    }
+
+    .letter-box p {
+      font-size: 1.25rem;
+      line-height: 1.7;
+      margin-bottom: 1rem;
+      color: var(--text-dark);
+    }
+
+    .confetti-piece {
+      position: fixed;
+      top: -16px;
+      width: 12px;
+      height: 18px;
+      z-index: 80;
+      pointer-events: none;
+      border-radius: 3px;
+      animation: confettiFall linear forwards;
+    }
+
+    @keyframes confettiFall {
+      to {
+        transform: translateY(108vh) rotate(720deg);
+        opacity: 0;
+      }
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1rem 3rem;
+      color: var(--red-deep);
+      font-size: 1.2rem;
+    }
+
+  </style>
+</head>
+<body>
+  <div class="floating-hearts" id="floatingHearts" aria-hidden="true"></div>
+  <div class="music-player">
+    <button id="musicToggle" type="button" aria-label="Play Tshisikwa">▶</button>
+    <span>Tshisikwa</span>
+    <audio id="birthdaySong" loop preload="metadata">
+      <source src="song.mp3" type="audio/mpeg" />
+    </audio>
+  </div>
+
+  <header>
+    <div class="brand">♥ For Thendo Bale ♥</div>
+    <nav>
+      <a href="#memories">Our Photos</a>
+      <a href="#verses">Scriptures</a>
+      <a href="#wishes">Birthday Wishes</a>
+      <a href="#" id="openLetterNav">Love Letter</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="tag">✨ December 23rd · Her Special Day ✨</div>
+      <h1>Happy Birthday, Thendo Bale</h1>
+      <p class="subtitle">
+        A pink-and-crimson sanctuary crafted with all my heart by Clement Fhulu Budzwa — celebrating your grace, laughter, faith, and beauty.
+      </p>
+
+      <div class="countdown-box" id="countdown">
+        <div class="time-card"><span class="num" id="days">00</span><span class="label">Days</span></div>
+        <div class="time-card"><span class="num" id="hours">00</span><span class="label">Hours</span></div>
+        <div class="time-card"><span class="num" id="minutes">00</span><span class="label">Minutes</span></div>
+        <div class="time-card"><span class="num" id="seconds">00</span><span class="label">Seconds</span></div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-primary" id="confettiBtn">Celebrate With Confetti 🎉</button>
+        <button class="btn btn-outline" id="openLetterBtn">Read My Love Letter 💌</button>
+      </div>
+    </section>
+
+    <section id="memories">
+      <div class="section-header">
+        <h2>Treasured Moments With You</h2>
+        <p>Tap any picture to view it up close</p>
+      </div>
+      <div class="gallery-grid">
+        <article class="photo-card" data-src="IMG-20261219-WA0021.jpg" data-caption="A treasured moment with you — my favorite view.">
+          <img src="IMG-20261219-WA0021.jpg" alt="Thendo Bale birthday memory" />
+          <div class="photo-caption">Sweetest Smiles &amp; Memories ♥</div>
+        </article>
+        <article class="photo-card" data-src="IMG-20261219-WA0028.jpg" data-caption="Walking side by side — peace sign and pure joy.">
+          <img src="IMG-20261219-WA0028.jpg" alt="Thendo Bale birthday memory" />
+          <div class="photo-caption">Side By Side in Grace ♥</div>
+        </article>
+        <article class="photo-card" data-src="IMG-20261219-WA0026.jpg" data-caption="Soft smiles and radiant eyes — effortlessly captivating.">
+          <img src="IMG-20261219-WA0026.jpg" alt="Thendo Bale birthday memory" />
+          <div class="photo-caption">Radiant in Pink ♥</div>
+        </article>
+        <article class="photo-card" data-src="IMG-20261219-WA0022.jpg" data-caption="Bold warmth matching the love you bring into my world.">
+          <img src="IMG-20261219-WA0022.jpg" alt="Thendo Bale birthday memory" />
+          <div class="photo-caption">Crimson Queen ♥</div>
+        </article>
+      </div>
+    </section>
+
+    <section id="verses">
+      <div class="section-header">
+        <h2>Scriptures Over Your Life</h2>
+        <p>Tap any verse card to reveal a personal birthday prayer</p>
+      </div>
+      <div class="verses-grid">
+        <div class="verse-card">
+          <div class="ref"><span>Proverbs 31:25</span><span>♥</span></div>
+          <p class="text">She is clothed with strength and dignity, and she laughs without fear of the future.</p>
+          <div class="blessing-note">May every new year find you fearless, radiant, and deeply honored, Thendo.</div>
+        </div>
+        <div class="verse-card">
+          <div class="ref"><span>Proverbs 31:26</span><span>♥</span></div>
+          <p class="text">She speaks with wisdom, and faithful instruction is on her tongue.</p>
+          <div class="blessing-note">Your words uplift everyone around you — may wisdom guide every step you take.</div>
+        </div>
+        <div class="verse-card">
+          <div class="ref"><span>Psalm 46:5</span><span>♥</span></div>
+          <p class="text">God is within her, she will not fall, God will help her at break of day.</p>
+          <div class="blessing-note">Even in quiet mornings and busy seasons, heaven's strength holds you steady.</div>
+        </div>
+        <div class="verse-card">
+          <div class="ref"><span>Jeremiah 29:11</span><span>♥</span></div>
+          <p class="text">For I know the plans I have for you, declares the Lord, plans to prosper you and not to harm you, plans to give you hope and a future.</p>
+          <div class="blessing-note">Your future is bright with promise, overflow, and unforgettable blessings.</div>
+        </div>
+        <div class="verse-card">
+          <div class="ref"><span>Luke 1:45</span><span>♥</span></div>
+          <p class="text">Blessed is she who has believed that the Lord would fulfill his promises to her.</p>
+          <div class="blessing-note">Every prayer you have whispered is ripening into testimony.</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="wishes">
+      <div class="section-header">
+        <h2>Interactive Birthday Blessings</h2>
+        <p>Click to generate a fresh wish or blow out your virtual candles</p>
+      </div>
+      <div class="interactive-panel">
+        <div class="wish-output" id="wishOutput">
+          Happy Birthday, Thendo Bale! Today is all about celebrating the gift that you are.
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-primary" id="newWishBtn" style="background:#c9184a;color:#fff;">Next Love Wish ✨</button>
+          <button class="btn btn-outline" id="candleBtn" style="color:#9e0b28;border-color:#c9184a;">Make a Wish &amp; Blow Candles 🕯️</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Made with endless love for <strong>Thendo Bale</strong> (23 December) by <strong>Clement Fhulu Budzwa</strong> ♥
+  </footer>
+
+  <div class="modal-backdrop" id="photoModal" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <button class="modal-close" id="closePhotoModal" aria-label="Close">×</button>
+      <img id="modalImg" src="" alt="Enlarged memory" />
+      <p id="modalCaption" style="text-align:center;font-size:1.3rem;color:#9e0b28;font-weight:700;"></p>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="letterModal" role="dialog" aria-modal="true">
+    <div class="modal-box letter-box">
+      <button class="modal-close" id="closeLetterModal" aria-label="Close">×</button>
+      <h3 style="font-size:2rem;color:#9e0b28;margin-bottom:1rem;text-align:center;">My Dearest Thendo Bale ♥</h3>
+      <p>Happy Birthday, my love. On this 23rd of December, I thank God for the day you were born and for every moment our paths have intertwined.</p>
+      <p>You carry a rare blend of warmth, strength, intelligence, and faith. Whether we are laughing over books, taking pictures, or dreaming about tomorrow, you make life feel richer and softer.</p>
+      <p>May this new chapter overflow with peace, answered prayers, good health, and joy that never fades.</p>
+      <p style="text-align:right;font-weight:700;color:#9e0b28;">Forever yours,<br />Clement Fhulu Budzwa</p>
+    </div>
+  </div>
+
+  <script>
+    const birthdaySong = document.getElementById('birthdaySong');
+    const musicToggle = document.getElementById('musicToggle');
+
+    musicToggle.addEventListener('click', async () => {
+      if (birthdaySong.paused) {
+        try {
+          await birthdaySong.play();
+          musicToggle.textContent = '❚❚';
+          musicToggle.setAttribute('aria-label', 'Pause Tshisikwa');
+        } catch (error) {
+          musicToggle.textContent = '▶';
+          musicToggle.setAttribute('aria-label', 'Play Tshisikwa');
+        }
+      } else {
+        birthdaySong.pause();
+        musicToggle.textContent = '▶';
+        musicToggle.setAttribute('aria-label', 'Play Tshisikwa');
+      }
+    });
+
+    birthdaySong.addEventListener('ended', () => {
+      musicToggle.textContent = '▶';
+      musicToggle.setAttribute('aria-label', 'Play Tshisikwa');
+    });
+
+    const heartsContainer = document.getElementById('floatingHearts');
+    const symbols = ['♥', '❤', '♡', '✿', '✦'];
+    for (let i = 0; i < 22; i++) {
+      const el = document.createElement('div');
+      el.className = 'heart-particle';
+      el.textContent = symbols[i % symbols.length];
+      el.style.left = Math.random() * 100 + '%';
+      el.style.fontSize = (14 + Math.random() * 20) + 'px';
+      el.style.animationDuration = (7 + Math.random() * 9) + 's';
+      el.style.animationDelay = (Math.random() * 8) + 's';
+      heartsContainer.appendChild(el);
+    }
+
+    function updateCountdown() {
+      const now = new Date();
+      let targetYear = now.getFullYear();
+      let target = new Date(targetYear, 11, 23, 0, 0, 0);
+      if (now > new Date(targetYear, 11, 23, 23, 59, 59)) {
+        target = new Date(targetYear + 1, 11, 23, 0, 0, 0);
+      }
+      const diff = Math.max(0, target - now);
+      const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const m = Math.floor((diff / (1000 * 60)) % 60);
+      const s = Math.floor((diff / 1000) % 60);
+      document.getElementById('days').textContent = String(d).padStart(2, '0');
+      document.getElementById('hours').textContent = String(h).padStart(2, '0');
+      document.getElementById('minutes').textContent = String(m).padStart(2, '0');
+      document.getElementById('seconds').textContent = String(s).padStart(2, '0');
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    function launchConfetti(count = 65) {
+      const colors = ['#c9184a', '#ff4d6d', '#ff8fa3', '#ffb3c1', '#9e0b28', '#fff0f3'];
+      for (let i = 0; i < count; i++) {
+        const piece = document.createElement('div');
+        piece.className = 'confetti-piece';
+        piece.style.left = Math.random() * 100 + 'vw';
+        piece.style.background = colors[i % colors.length];
+        piece.style.animationDuration = (2.2 + Math.random() * 2.4) + 's';
+        piece.style.animationDelay = (Math.random() * 0.45) + 's';
+        document.body.appendChild(piece);
+        setTimeout(() => piece.remove(), 5000);
+      }
+    }
+    document.getElementById('confettiBtn').addEventListener('click', () => launchConfetti(80));
+
+    const photoModal = document.getElementById('photoModal');
+    const modalImg = document.getElementById('modalImg');
+    const modalCaption = document.getElementById('modalCaption');
+    document.querySelectorAll('.photo-card').forEach(card => {
+      card.addEventListener('click', () => {
+        modalImg.src = card.dataset.src;
+        modalCaption.innerHTML = card.dataset.caption;
+        photoModal.classList.add('open');
+      });
+    });
+    document.getElementById('closePhotoModal').addEventListener('click', () => photoModal.classList.remove('open'));
+    photoModal.addEventListener('click', e => { if (e.target === photoModal) photoModal.classList.remove('open'); });
+
+    const letterModal = document.getElementById('letterModal');
+    const openLetter = () => letterModal.classList.add('open');
+    document.getElementById('openLetterBtn').addEventListener('click', openLetter);
+    document.getElementById('openLetterNav').addEventListener('click', e => { e.preventDefault(); openLetter(); });
+    document.getElementById('closeLetterModal').addEventListener('click', () => letterModal.classList.remove('open'));
+    letterModal.addEventListener('click', e => { if (e.target === letterModal) letterModal.classList.remove('open'); });
+
+    document.querySelectorAll('.verse-card').forEach(card => {
+      card.addEventListener('click', () => card.classList.toggle('active'));
+    });
+
+    const wishes = [
+      "May your 23rd of December shine with answered prayers, deep peace, and endless laughter, Thendo Bale.",
+      "You are clothed with strength and dignity — and Clement Fhulu Budzwa is proud to love you every single day.",
+      "Here's to new adventures, soft mornings, big victories, and a love that grows stronger every year.",
+      "May God's promises over your life bloom louder than ever in this new season."
+    ];
+    let wishIdx = 0;
+    const wishOutput = document.getElementById('wishOutput');
+    document.getElementById('newWishBtn').addEventListener('click', () => {
+      wishIdx = (wishIdx + 1) % wishes.length;
+      wishOutput.textContent = wishes[wishIdx];
+      launchConfetti(25);
+    });
+    document.getElementById('candleBtn').addEventListener('click', () => {
+      wishOutput.textContent = "🕯️ Wish granted! May every desire of your heart come true, Thendo Bale ♥";
+      launchConfetti(100);
+    });
+  </script>
+</body>
+</html>
